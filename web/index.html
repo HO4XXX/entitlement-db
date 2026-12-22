@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entitlement DB</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="/"><img src="/logo.svg" alt="" width="38" height="38">Entitlement DB</a>
+      <nav aria-label="Browse">
+        <button data-view="binaries" class="active"><i data-icon="box"></i>Binaries</button>
+        <button data-view="keys"><i data-icon="key"></i>Entitlements</button>
+      </nav>
+      <div class="right">
+        <details id="scan">
+          <summary title="View scanned system and scan details">
+            <span class="dot"></span>
+            <span id="system" hidden></span>
+            <span id="last">Local database</span><i data-icon="down"></i>
+          </summary>
+          <div class="popover" id="stats"></div>
+        </details>
+        <button id="theme" class="square" title="Toggle color theme" aria-label="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="tools">
+      <label class="search">
+        <i data-icon="search"></i>
+        <input id="query" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Search binaries, paths, entitlements, team IDs…" aria-label="Search">
+        <kbd>⌘ K</kbd>
+      </label>
+      <label class="select"><i data-icon="grid"></i><select id="kind" aria-label="Binary type"><option value="">All types</option></select><i data-icon="down"></i></label>
+      <label class="select"><i data-icon="shield"></i><select id="status" aria-label="Signature"><option value="">All signatures</option></select><i data-icon="down"></i></label>
+      <label class="select"><i data-icon="cpu"></i><select id="arch" aria-label="Architecture"><option value="">All architectures</option></select><i data-icon="down"></i></label>
+    </div>
+    <div id="constraint" hidden></div>
+    <div class="workspace">
+      <section id="results" class="panel">
+        <div class="panel-head">
+          <h1 id="title">Binaries</h1><span id="total" class="count"></span>
+          <label class="switch"><input type="checkbox" id="has"><span></span>With entitlements</label>
+        </div>
+        <div id="columns" class="columns"></div>
+        <div id="rows" class="scroll" aria-label="Search results"></div>
+        <div class="pager" id="pager"></div>
+      </section>
+      <section id="inspector" class="panel" aria-label="Inspector">
+        <button id="back"><i data-icon="left"></i>Results</button>
+        <div id="detail"></div>
+      </section>
+    </div>
+  </main>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
