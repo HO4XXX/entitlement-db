@@ -1,3 +1,5 @@
+<img width="2267" height="1139" alt="screenshot2" src="https://github.com/user-attachments/assets/397c327e-8dca-4e9b-bccb-20a86cb368ed" />
+<img width="2267" height="1139" alt="screenshot1" src="https://github.com/user-attachments/assets/b8884741-9511-47d7-ab99-87bbecc7cffe" />
 # Entitlement DB
 
 Local macOS Mach-O inventory and search. Requires Python 3.9+ and Apple's
